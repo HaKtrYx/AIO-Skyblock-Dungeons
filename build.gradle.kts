@@ -2,7 +2,6 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.loom)
     alias(libs.plugins.ktlint)
-    `maven-publish`
 }
 
 val modId = property("mod_id") as String
@@ -61,10 +60,8 @@ dependencies {
     implementation(libs.fabric.language.kotlin)
 
     // The AIO base mod (still holds SkyBlock Core until task 070b2). Not jar-in-jar: the owner installs the aio jar next to this one.
+    // Cascade and Parallax come with it (AIO exposes them as `api` and bundles them in its jar).
     implementation(libs.aio)
-    // AIO ships Cascade/Parallax inside its jar; compile against the same versions, never include them again.
-    implementation(libs.cascade)
-    implementation(libs.parallax)
 
     // Dev-only: not in the built jar.
     localRuntime(libs.devauth)
@@ -99,28 +96,6 @@ loom {
 
 java {
     withSourcesJar()
-}
-
-// `publishToMavenLocal` always works; GitHub Packages only when GITHUB_ACTOR and GITHUB_TOKEN are set.
-publishing {
-    publications {
-        create<MavenPublication>("mod") {
-            artifactId = modId
-            from(components["java"])
-        }
-    }
-    repositories {
-        mavenLocal()
-        if (githubActor != null && githubToken != null) {
-            maven("https://maven.pkg.github.com/HaKtrYx/AIO-Skyblock-Dungeons") {
-                name = "GitHubPackages"
-                credentials {
-                    username = githubActor
-                    password = githubToken
-                }
-            }
-        }
-    }
 }
 
 kotlin {

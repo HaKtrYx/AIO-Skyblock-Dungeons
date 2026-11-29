@@ -22,7 +22,8 @@
     "fabricloader": ">=${loader}",
     "minecraft": "${minecraft}.x",
     "java": ">=25",
+    "fabric-api": "*",
     "fabric-language-kotlin": "*",
-    "aio": ">=0.1.0"
+    "aio": ">=0.1.0 <0.2.0"
   }
 }

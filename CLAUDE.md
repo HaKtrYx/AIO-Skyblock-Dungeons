@@ -13,7 +13,7 @@ Same as AIO: Minecraft **26.3** (Fabric, unobfuscated), Java 25, Kotlin 2.4.x, F
 - Code here may use base AIO (`dev.haktryx.aio.*` outside `skyblock`), SkyBlock Core (`dev.haktryx.aio.skyblock.*` outside
   the skill packages) and this mod (`dev.haktryx.aio.skyblock.dungeons`).
 - Never another skill mod: no `skyblock.farming`, `skyblock.mining`, `skyblock.qol`, `skyblock.foraging`, `skyblock.slayer`.
-  `DungeonsBoundaryTest` enforces this.
+  `ModBoundaryTest` enforces this (a copy in another skill repo only changes `OWN_PACKAGE`).
 - Only public AIO/Core API. If something is `internal` there, change AIO first (one PR per affected repo) and raise the
   `aio` range in `fabric.mod.json`.
 - Features never talk to each other directly; they go through AIO's events.
@@ -33,15 +33,18 @@ Same as AIO: Minecraft **26.3** (Fabric, unobfuscated), Java 25, Kotlin 2.4.x, F
 Feature, setting and keybind ids must never change (config files are shared with AIO).
 
 ## Hard rules (short form of AIO's CLAUDE.md)
-1. Automation needs an on/off keybind, a HUD state, and stops on world change, disconnect, kill switch and GUI open.
+1. Automation needs an obvious on/off keybind, a HUD state, and stops immediately on world change, disconnect or the kill
+   switch. On GUI open it stops too, unless it declares `pausesOnScreen` (decision 007); then it pauses and sends no input
+   while paused. An automation that must act inside its own menus may declare `worksInScreen` for those menu titles only
+   (decision 008).
 2. Re-implement features from scratch; never copy code from other mods.
 3. Every feature has a config toggle (off by default if intrusive), a GUI entry and an entry in AIO's `docs/FEATURES.md`.
 4. The build below must pass before a task counts as done.
 5. ktlint official style, 4 spaces, 140 columns, no wildcard imports, no `!!` outside tests, explicit visibility.
 
 ## Build
-Publish AIO first (`./gradlew publishToMavenLocal` in `../AIO`), then here:
+After any AIO change, publish AIO first (`./gradlew publishToMavenLocal` in `../AIO`), then here:
 ```
 export JAVA_HOME=/opt/jdk25 PATH=/opt/jdk25/bin:$PATH && ./gradlew --no-daemon --max-workers=1 -Dorg.gradle.parallel=false -Dorg.gradle.internal.repository.max.tentatives=12 -Dorg.gradle.internal.repository.initial.backoff=3000 -Porg.gradle.java.installations.paths=/opt/jdk25 --continue ktlintCheck build
 ```
-Only one Gradle build at a time on the shared machine. Agent roles: `.claude/agents/`; tooling: `docs/DEV.md`.
+Only one Gradle build at a time on the shared machine. This mod does not publish. Agent roles: `.claude/agents/`; tooling: `docs/DEV.md`.

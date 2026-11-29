@@ -10,6 +10,7 @@ This mod builds against the published `dev.haktryx:aio` jar (version in `gradle/
    ```
    cd ../AIO && ./gradlew publishToMavenLocal
    ```
+   Do this again **after any AIO change**: this build only sees the AIO jar in `~/.m2`, never the AIO sources.
    Alternatively set `GITHUB_ACTOR` and `GITHUB_TOKEN` (a token with `read:packages`) to pull AIO from GitHub Packages.
 2. Build this mod:
    ```
@@ -17,8 +18,16 @@ This mod builds against the published `dev.haktryx:aio` jar (version in `gradle/
    ```
    If `../AIO/libs/maven` exists, the build also uses AIO's vendored Cascade/Parallax.
 
-`./gradlew publishToMavenLocal` publishes this mod as `dev.haktryx:aio_skyblock_dungeons`; with the GitHub variables set,
-`./gradlew publish` also pushes to GitHub Packages.
+Cascade and Parallax come in through the `aio` dependency. Skill mods do not publish anything.
+
+### CI
+- Without a sibling `../AIO` checkout there is no vendored `libs/maven`, so Cascade/Parallax must come from
+  `maven.starred.foo` (or a copy of AIO's `libs/maven` placed at `../AIO/libs/maven`).
+- The default Actions `GITHUB_TOKEN` cannot read another repository's packages. Either grant this repo access to the
+  `dev.haktryx:aio` package (package settings, "Manage Actions access") or use a PAT with `read:packages`.
+
+### Dev client
+`./gradlew runClient` is configured like AIO's (DevAuth) but has not been verified for this repo (headless build machine).
 
 ## Install
 Put these jars in `mods/`:

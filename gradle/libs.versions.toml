@@ -9,9 +9,6 @@ kotlin = "2.4.10"
 loom = "1.17-SNAPSHOT"
 ktlint-plugin = "14.2.0"
 
-cascade = "2026.11.3+26.3"
-parallax = "2026.10.2+26.3"
-
 junit = "5.13.4"
 devauth = "1.2.2"
 
@@ -21,9 +18,6 @@ minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
 fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
 fabric-language-kotlin = { module = "net.fabricmc:fabric-language-kotlin", version.ref = "fabric-language-kotlin" }
-
-cascade = { module = "foo.starred:cascade", version.ref = "cascade" }
-parallax = { module = "foo.starred:parallax", version.ref = "parallax" }
 
 devauth = { module = "me.djtheredstoner:DevAuth-fabric", version.ref = "devauth" }
 
