@@ -2,7 +2,7 @@ package dev.haktryx.aio.skyblock.dungeons
 
 /**
  * Pure dungeon values behind [StarredMobs], kept free of entity types so they can be unit tested.
- * Every format here is the Hypixel one and PROVISIONAL for Fakepixel.
+ * Every format here is the Hypixel one (decision 006).
  */
 public object StarredMobRules {
     public const val STAR: Char = '✯'
@@ -24,5 +24,5 @@ public object StarredMobRules {
     public fun isStarredTag(name: String): Boolean = name.indexOf(STAR) >= 0 && name.endsWith(HEART)
 
     /** How many ids before its tag the mob was spawned. */
-    public fun ownerOffset(name: String): Int = if (name.uppercase().contains(WITHERMANCER)) WITHERMANCER_OFFSET else DEFAULT_OFFSET
+    public fun ownerOffset(name: String): Int = if (name.contains(WITHERMANCER, ignoreCase = true)) WITHERMANCER_OFFSET else DEFAULT_OFFSET
 }

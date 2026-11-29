@@ -15,7 +15,7 @@ import net.minecraft.world.entity.ambient.Bat
 
 /**
  * Starred dungeon mobs, player-model mini-bosses and secret bats, as rule definitions on an [EntityTracker] gated to
- * dungeons. Boss-room and fake-mini-room filtering are not done yet. Formats are PROVISIONAL for Fakepixel.
+ * dungeons. Boss-room and fake-mini-room filtering are not done yet. Formats are Hypixel's (decision 006).
  */
 public object StarredMobs {
     /** Tag rules resolve before direct rules each poll, so a tagged mini-boss is STARRED (same style either way). */

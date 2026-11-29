@@ -23,8 +23,7 @@ public object StarredMobEsp : Feature {
     override val id: String = "starred_mob_esp"
     override val name: String = "Starred Mob ESP"
     override val category: Category get() = DungeonsAddon.category
-    override val description: String =
-        "Highlight starred mobs and minibosses"
+    override val description: String = "Highlight starred mobs, minibosses and bats"
 
     override var enabled: Boolean by boolean(Feature.ENABLED_SETTING_ID, "Enabled", default = false)
 
@@ -43,9 +42,9 @@ public object StarredMobEsp : Feature {
         boolean("through_walls", "Through walls", "Draw the box through walls", default = true)
             .visibleIf { modeSetting.value != EspMode.OUTLINE }
 
-    private var starStyle = buildStyle(YELLOW)
-    private var felStyle = buildStyle(PINK)
-    private var batStyle = buildStyle(GREEN)
+    private var starStyle = buildStyle(starColor.value)
+    private var felStyle = buildStyle(felColor.value)
+    private var batStyle = buildStyle(batColor.value)
 
     private var handle: EspHandle? = null
 
@@ -55,7 +54,6 @@ public object StarredMobEsp : Feature {
         felColor.onChange { rebuildStyles() }
         batColor.onChange { rebuildStyles() }
         throughWallsSetting.onChange { rebuildStyles() }
-        rebuildStyles()
     }
 
     override fun onEnable() {
