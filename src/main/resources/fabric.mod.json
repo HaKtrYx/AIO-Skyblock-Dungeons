@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "AIO add-on: starred mob helpers and ESP for SkyBlock Dungeons.",
+  "authors": [
+    "haktryx"
+  ],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "aio": [
+      {
+        "value": "dev.haktryx.aio.skyblock.dungeons.DungeonsAddon",
+        "adapter": "kotlin"
+      }
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}.x",
+    "java": ">=25",
+    "fabric-language-kotlin": "*",
+    "aio": ">=0.1.0"
+  }
+}
